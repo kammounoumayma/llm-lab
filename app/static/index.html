@@ -1,164 +1,715 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Assistant de Oumayma</title>
+
 <style>
-  :root { color-scheme: light dark; --bord: #8884; --accent: #0f766e; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; display: flex; flex-direction: column; height: 100vh; }
- header {
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--bord);
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  flex-wrap: wrap;
-  background: var(--accent);
-  color: #fff;
-}
-  header h1 { font-size: 18px; margin: 0; flex: 1; }
+  :root {
+    color-scheme: dark;
+    --accent: #0f766e;
+    --accent-light: #14b8a6;
+    --fond: #10191d;
+    --surface: #1b2a30;
+    --bord: #304249;
+    --texte: #f0fdfa;
+    --secondaire: #a8bfc5;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font: 16px/1.6 system-ui, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  header {
+    padding: 18px 28px;
+    background: var(--accent);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--bord);
+  }
+
+  .identite {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #ffffff22;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  header h1 {
+    font-size: 21px;
+    margin: 0;
+  }
+
   header h1 small {
-  font-size: 13px;
-  font-weight: 400;
-  opacity: .8;
-  margin-left: 8px;
-}
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: #ccfbf1;
+  }
 
-header input {
-  background: #fff;
-  color: #111;
-  border: 0;
-}
-  #etat { font-size: 13px; opacity: .8; }
-  #code { width: 150px; }
-  main { flex: 1; overflow-y: auto; padding: 16px; max-width: 800px; width: 100%; margin: 0 auto; }
+  #code {
+    width: 165px;
+    background: #fff;
+    color: #111;
+    border: 0;
+  }
+
+  .toolbar {
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  #etat {
+    color: var(--secondaire);
+    font-size: 12px;
+  }
+
+  .secondaire {
+    background: transparent;
+    border: 1px solid var(--bord);
+    color: var(--texte);
+    font-size: 12px;
+  }
+
+  main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 16px 20px;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    scrollbar-width: thin;
+  }
+
+  .accueil {
+    text-align: center;
+    padding: 24px 0;
+  }
+
+  .icone-accueil {
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 18px;
+    background: var(--surface);
+    color: var(--accent-light);
+    border: 1px solid var(--bord);
+    border-radius: 20px;
+  }
+
+  .accueil h2 {
+    font-size: 28px;
+    margin: 8px 0;
+  }
+
+  .accueil p {
+    color: var(--secondaire);
+    font-size: 14px;
+    margin: 8px 0 24px;
+  }
+
+  .suggestions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 700px;
+    margin: 0 auto 24px;
+  }
+
+  .carte {
+    background: var(--surface);
+    border: 1px solid var(--bord);
+    border-radius: 14px;
+    text-align: left;
+    padding: 18px;
+    transition: border-color .2s, transform .2s;
+  }
+
+  .carte:hover {
+    border-color: var(--accent-light);
+    transform: translateY(-2px);
+  }
+
+  .carte svg {
+    color: var(--accent-light);
+    margin-bottom: 8px;
+  }
+
+  .carte strong {
+    display: block;
+    font-size: 15px;
+  }
+
+  .carte small {
+    display: block;
+    color: var(--secondaire);
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
   .msg {
-  padding: 10px 14px;
-  border-radius: 18px;
-  margin: 8px 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  box-shadow: 0 1px 3px #0002;
-}
+    padding: 14px 18px;
+    border-radius: 18px;
+    margin: 12px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    box-shadow: 0 2px 8px #0002;
+    font-size: 15px;
+  }
 
-.user {
-  background: var(--accent);
-  color: #fff;
-  margin-left: 15%;
-  border-bottom-right-radius: 4px;
-}
+  .user {
+    background: var(--accent);
+    color: #fff;
+    margin-left: 15%;
+    border-bottom-right-radius: 4px;
+  }
 
-.assistant {
-  border: 1px solid var(--bord);
-  margin-right: 15%;
-  background: #8881;
-  border-bottom-left-radius: 4px;
-}
-  .mesure { font-size: 12px; opacity: .7; margin: -4px 0 8px 4px; }
-  .sources { font-size: 12px; opacity: .85; margin: -4px 0 8px 4px; }
-  .sources span { border-bottom: 1px dotted currentColor; cursor: help; margin-right: 10px; }
-  form { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--bord); max-width: 800px; width: 100%; margin: 0 auto; }
-  textarea, input { font: inherit; padding: 8px 10px; border: 1px solid var(--bord); border-radius: 8px; background: transparent; color: inherit; }
-  textarea { flex: 1; resize: none; height: 46px; }
-  button { font: inherit; padding: 8px 16px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; }
-  button:disabled { opacity: .5; cursor: default; }
+  .assistant {
+    border: 1px solid var(--bord);
+    margin-right: 15%;
+    background: var(--surface);
+    border-bottom-left-radius: 4px;
+  }
+
+  .mesure {
+    font-size: 11px;
+    color: var(--secondaire);
+    margin: -4px 0 12px 4px;
+  }
+
+  .sources {
+    font-size: 12px;
+    color: var(--secondaire);
+    margin: 8px 0 16px 4px;
+    line-height: 2;
+  }
+
+  .sources span {
+    display: inline-block;
+    background: var(--surface);
+    color: #5eead4;
+    border: 1px solid var(--bord);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin: 3px;
+    cursor: help;
+  }
+
+  form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--bord);
+    border-radius: 16px;
+    max-width: 960px;
+    width: calc(100% - 40px);
+    margin: 10px auto;
+  }
+
+  textarea, input {
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--bord);
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+  }
+
+  textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    height: 52px;
+    border: 0;
+    outline: none;
+  }
+
+  textarea::placeholder {
+    color: var(--secondaire);
+  }
+
+  button {
+    font: inherit;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: .5;
+    cursor: default;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-light);
+    outline-offset: 3px;
+  }
+
+  #envoyer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 6px 12px 14px;
+    font-size: 11px;
+    color: var(--secondaire);
+  }
+
+  .chargement {
+    color: var(--secondaire);
+    animation: pulse 1.4s infinite;
+  }
+
+  @keyframes pulse {
+    50% { opacity: .45; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  @media (max-width: 600px) {
+    header {
+      padding: 14px;
+    }
+
+    header h1 {
+      font-size: 18px;
+    }
+
+    #code {
+      width: 100%;
+    }
+
+    .accueil h2 {
+      font-size: 23px;
+    }
+
+    .suggestions {
+      grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+      padding: 10px 14px;
+    }
+
+    .msg {
+      font-size: 14px;
+    }
+
+    .user {
+      margin-left: 8%;
+    }
+
+    .assistant {
+      margin-right: 8%;
+    }
+
+    form {
+      width: calc(100% - 20px);
+    }
+
+    #envoyer {
+      padding: 10px;
+    }
+  }
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>Assistant de Oumayma
-  <small>Polytechnique Sousse · Assistant intelligent</small>
-</h1>
-  <span id="etat">connexion…</span>
-  <input id="code" type="password" placeholder="Code d'accès" autocomplete="off">
+  <div class="identite">
+    <div class="logo" aria-hidden="true">EPS</div>
+    <h1>
+      Assistant de Oumayma
+      <small>Polytechnique Sousse · Assistant intelligent</small>
+    </h1>
+  </div>
+
+  <input id="code"
+         type="password"
+         placeholder="Code d'accès"
+         aria-label="Code d'accès"
+         autocomplete="off">
 </header>
+
+<div class="toolbar">
+  <span id="etat" role="status">Connexion…</span>
+
+  <button id="nouveau" class="secondaire" type="button">
+    + Nouvelle conversation
+  </button>
+</div>
+
 <main id="fil"></main>
+
+<template id="modele-accueil">
+  <section class="accueil">
+
+    <div class="icone-accueil">
+      <svg width="38" height="38" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="1.5"
+           stroke-linecap="round" stroke-linejoin="round"
+           aria-hidden="true">
+        <rect x="3" y="7" width="18" height="13" rx="4"/>
+        <path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/>
+      </svg>
+    </div>
+
+    <h2>Comment puis-je vous aider ?</h2>
+
+    <p>
+      Votre guide intelligent pour découvrir
+      Polytechnique Sousse.
+    </p>
+
+    <div class="suggestions">
+
+      <button type="button" class="carte"
+              data-question="Quels sont les parcours du Génie Informatique ?">
+        <svg width="24" height="24" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.6"
+             aria-hidden="true">
+          <path d="m2 10 10-5 10 5-10 5zM6 12v6l6 3 6-3v-6"/>
+        </svg>
+        <strong>Formations</strong>
+        <small>Découvrez les parcours proposés</small>
+      </button>
+
+      <button type="button" class="carte"
+              data-question="Quels sont les frais de scolarité ?">
+        <svg width="24" height="24" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.6"
+             aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="3"/>
+          <path d="M15 10h6v4h-6z"/>
+        </svg>
+        <strong>Frais de scolarité</strong>
+        <small>Tarifs et modalités de paiement</small>
+      </button>
+
+      <button type="button" class="carte"
+              data-question="Quelles sont les conditions d'admission ?">
+        <svg width="24" height="24" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.6"
+             aria-hidden="true">
+          <rect x="5" y="4" width="14" height="17" rx="2"/>
+          <path d="m8 13 3 3 5-6M9 4V2h6v2"/>
+        </svg>
+        <strong>Admissions</strong>
+        <small>Conditions et inscription</small>
+      </button>
+
+      <button type="button" class="carte"
+              data-question="Quelle est l'adresse de Polytechnique Sousse ?">
+        <svg width="24" height="24" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.6"
+             aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <strong>Campus et contact</strong>
+        <small>Localisation et informations utiles</small>
+      </button>
+
+    </div>
+  </section>
+</template>
+
 <form id="saisie">
-  <textarea id="question" placeholder="Posez une question…" required></textarea>
-  <button id="envoyer">Envoyer</button>
+  <textarea id="question"
+            placeholder="Posez votre question…"
+            aria-label="Votre question"
+            required></textarea>
+
+  <button id="envoyer" type="submit">
+    Envoyer
+    <svg width="18" height="18" viewBox="0 0 24 24"
+         fill="none" stroke="currentColor" stroke-width="1.8"
+         stroke-linecap="round" stroke-linejoin="round"
+         aria-hidden="true">
+      <path d="m22 2-7 20-4-9-9-4 20-7zM22 2 11 13"/>
+    </svg>
+  </button>
 </form>
+
+<footer>
+  Développé par Oumayma Kammoun · Data Science & IA
+  <br>
+  AWS Cloud · LLM · RAG
+</footer>
+
 <script>
-const fil = document.getElementById('fil'), form = document.getElementById('saisie');
-const question = document.getElementById('question'), bouton = document.getElementById('envoyer');
+const fil = document.getElementById('fil');
+const form = document.getElementById('saisie');
+const question = document.getElementById('question');
+const bouton = document.getElementById('envoyer');
+const nouveau = document.getElementById('nouveau');
 const historique = [];
+
+let enCours = false;
+
+const bienvenue =
+  "Bonjour et bienvenue ! Je suis votre assistant intelligent dédié à Polytechnique Sousse. Saisissez votre code d'accès, puis posez votre question.";
 
 function bulle(role, texte) {
   const d = document.createElement('div');
-  d.className = 'msg ' + role; d.textContent = texte;
-  fil.appendChild(d); fil.scrollTop = fil.scrollHeight;
+  d.className = 'msg ' + role;
+  d.textContent = texte;
+  fil.appendChild(d);
+  fil.scrollTop = fil.scrollHeight;
   return d;
 }
+
+function afficherAccueil() {
+  fil.replaceChildren();
+
+  const modele = document.getElementById('modele-accueil');
+  fil.appendChild(modele.content.cloneNode(true));
+
+  bulle('assistant', bienvenue);
+  fil.scrollTop = 0;
+}
+
+fil.addEventListener('click', (e) => {
+  const carte = e.target.closest('[data-question]');
+
+  if (!carte || enCours) return;
+
+  question.value = carte.dataset.question;
+  question.focus();
+});
+
+nouveau.addEventListener('click', () => {
+  if (enCours) return;
+
+  historique.length = 0;
+  question.value = '';
+  afficherAccueil();
+  question.focus();
+});
 
 async function etat() {
   try {
     const h = await (await fetch('/api/health')).json();
+
     document.getElementById('etat').textContent =
       `version ${h.version} · ${h.modele} · ${h.modele_pret ? 'modèle prêt' : 'modèle absent'}` +
-      (h.rag ? ` · RAG ${h.embedding_pret ? 'prêt' : 'sans embedding'}` : '');
-  } catch { document.getElementById('etat').textContent = 'API injoignable'; }
+      (h.rag
+        ? ` · RAG ${h.embedding_pret ? 'prêt' : 'sans embedding'}`
+        : '');
+
+  } catch {
+    document.getElementById('etat').textContent =
+      'API injoignable';
+  }
 }
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+
+  if (enCours) return;
+
   const texte = question.value.trim();
   if (!texte) return;
-  question.value = ''; bouton.disabled = true;
-  historique.push({ role: 'user', content: texte });
+
+  enCours = true;
+  bouton.disabled = true;
+  nouveau.disabled = true;
+
+  question.value = '';
+
+  const accueil = fil.querySelector('.accueil');
+  if (accueil) accueil.remove();
+
+  historique.push({
+    role: 'user',
+    content: texte
+  });
+
   bulle('user', texte);
-  const sortie = bulle('assistant', '…');
+
+  const sortie = bulle(
+    'assistant',
+    'Analyse de votre question en cours…'
+  );
+
+  sortie.classList.add('chargement');
+
   const debut = performance.now();
   let reponse = '';
+
   try {
     const r = await fetch('/api/chat', {
       method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-access-code': document.getElementById('code').value },
-      body: JSON.stringify({ messages: historique.slice(-20) }),
+
+      headers: {
+        'content-type': 'application/json',
+        'x-access-code': document.getElementById('code').value
+      },
+
+      body: JSON.stringify({
+        messages: historique.slice(-20)
+      })
     });
+
     if (!r.ok) {
       let detail = '';
-      try { const d = (await r.json()).detail; detail = typeof d === 'string' ? d : ''; } catch {}
-      throw new Error(r.status === 401 ? "code d'accès invalide" : (detail || 'erreur ' + r.status));
+
+      try {
+        const d = (await r.json()).detail;
+        detail = typeof d === 'string' ? d : '';
+      } catch {}
+
+      throw new Error(
+        r.status === 401
+          ? "code d'accès invalide"
+          : (detail || 'erreur ' + r.status)
+      );
     }
+
     let sources = [];
-    try { sources = JSON.parse(r.headers.get('x-sources') || '[]'); } catch {}
-    const lecteur = r.body.getReader(), decodeur = new TextDecoder();
+
+    try {
+      sources = JSON.parse(
+        r.headers.get('x-sources') || '[]'
+      );
+    } catch {}
+
+    const lecteur = r.body.getReader();
+    const decodeur = new TextDecoder();
+
     for (;;) {
       const { done, value } = await lecteur.read();
+
       if (done) break;
-      reponse += decodeur.decode(value, { stream: true });
-      sortie.textContent = reponse; fil.scrollTop = fil.scrollHeight;
+
+      reponse += decodeur.decode(value, {
+        stream: true
+      });
+
+      sortie.classList.remove('chargement');
+      sortie.textContent = reponse;
+      fil.scrollTop = fil.scrollHeight;
     }
-    historique.push({ role: 'assistant', content: reponse });
+
+    reponse += decodeur.decode();
+    sortie.textContent = reponse;
+
+    historique.push({
+      role: 'assistant',
+      content: reponse
+    });
+
     const s = (performance.now() - debut) / 1000;
+
     const m = document.createElement('div');
     m.className = 'mesure';
-    m.textContent = `${s.toFixed(1)} s · ${(reponse.length / s).toFixed(0)} caractères/s`;
+
+    m.textContent =
+      `${s.toFixed(1)} s · ${(reponse.length / s).toFixed(0)} caractères/s`;
+
     fil.appendChild(m);
+
     if (sources.length) {
       const src = document.createElement('div');
+
       src.className = 'sources';
       src.append('Sources : ');
+
       for (const p of sources) {
         const e = document.createElement('span');
-        e.textContent = `[${p.numero}] ${p.theme} (${p.score.toFixed(2)})`;
+
+        e.textContent =
+          `[${p.numero}] ${p.theme} (${p.score.toFixed(2)})`;
+
         e.title = p.texte;
+
         src.appendChild(e);
       }
-      fil.appendChild(src); fil.scrollTop = fil.scrollHeight;
+
+      fil.appendChild(src);
     }
+
   } catch (err) {
     sortie.textContent = 'Échec : ' + err.message;
     historique.pop();
+
+  } finally {
+    sortie.classList.remove('chargement');
+
+    enCours = false;
+    bouton.disabled = false;
+    nouveau.disabled = false;
+
+    fil.scrollTop = fil.scrollHeight;
+    question.focus();
   }
-  bouton.disabled = false; question.focus();
 });
+
 question.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+    e.preventDefault();
+
+    if (!enCours) form.requestSubmit();
+  }
 });
-  bulle('assistant', "Bonjour et bienvenue ! Je suis votre assistant intelligent dédié à Polytechnique Sousse. Je peux vous renseigner sur les formations, les admissions, les frais de scolarité et la vie étudiante. Saisissez votre code d'accès pour commencer.");
-etat(); setInterval(etat, 15000);
+
+afficherAccueil();
+
+etat();
+setInterval(etat, 15000);
 </script>
+
 </body>
 </html>
