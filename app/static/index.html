@@ -656,8 +656,8 @@ form.addEventListener('submit', async (e) => {
     const m = document.createElement('div');
     m.className = 'mesure';
 
-    m.textContent =
-      `${s.toFixed(1)} s · ${(reponse.length / s).toFixed(0)} caractères/s`;
+   m.textContent =
+  `${s.toFixed(1)} s · ${(reponse.length / s).toFixed(0)} caractères/s · ${r.headers.get('x-modele') || ''}`;
 
     fil.appendChild(m);
 
